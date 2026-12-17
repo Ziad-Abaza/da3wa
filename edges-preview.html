@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أشكال الأطراف</title><style>body{font-family:Tahoma,sans-serif;background:#f4efe9;color:#3d2b30;max-width:460px;margin:auto;padding:16px;line-height:1.8}input,select,button{width:100%;box-sizing:border-box;padding:9px;margin:3px 0 10px;font:inherit}</style><h2>أشكال أطراف الورق</h2><label>السُمك <input id="z" type="range" min="10" max="30" value="17"></label><div id="l"></div><script>
+const EDGES={triangle:'M0 14L10 2L20 14',wave:'M0 9Q5 0 10 9T20 9',stamp:'M0 5H5A5 5 0 0 0 15 5H20',torn:'M0 9L3 6L5 8L8 4L11 9L14 6L17 11L20 9',line:'M0 7H20'};
+function edgeURL(shape,fill,line){let t='';
+if(shape==='round'){for(const [x,y] of [[10,10],[30,10],[50,10],[10,30],[50,30],[10,50],[30,50],[50,50]])t+=`<circle cx="${x}" cy="${y}" r="9.5" fill="${fill}" stroke="${line}"/><circle cx="${x}" cy="${y}" r="3" fill="none" stroke="${line}"/>`}
+else{const d=EDGES[shape]||EDGES.line;['20 0','60 20) rotate(90','40 60) rotate(180','0 40) rotate(270'].forEach(p=>t+=`<g transform="translate(${p})"><path d="${d}V20H0Z" fill="${fill}"/><path d="${d}" fill="none" stroke="${line}" stroke-width="1.2"/></g>`);
+[0,90,180,270].forEach(a=>t+=`<path transform="rotate(${a} 30 30)" d="M20 8L5 5L8 20H20Z" fill="${fill}" stroke="${line}"/>`)}
+return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60">${t}</svg>`)}")`}
+const names={round:'دائري (دانتيل)',triangle:'مثلثات',wave:'موج',stamp:'طابع بريد',torn:'ورق مقطوع',line:'مستقيم'};
+function draw(){const n=z.value;l.innerHTML='';for(const k in names){const d=document.createElement('div');d.style.cssText=`background:#fffaf4 padding-box;border:${n}px solid transparent;margin:14px 0;padding:16px;text-align:center`;d.style.borderImage=edgeURL(k,'#fffaf4','#a9707c')+` 20 / ${n}px round`;d.innerHTML=`<b>${names[k]}</b><br><code dir="ltr">edge:'${k}', edgeSize:${n},</code>`;l.append(d)}}
+z.oninput=draw;draw()</script></html>
