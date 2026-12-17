@@ -9,7 +9,10 @@
 <style>
 :root{--night:#10302d;--deep:#0a211f;--ivory:#f6efe1;--gold:#c6a15b;--ink:#23403b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--ivory);color:var(--ink);font-family:Tajawal,sans-serif;line-height:1.8;text-align:center}
+body{background:radial-gradient(circle at 50% 20%,#163e3a 0%,#0b2320 65%,#071816 100%);color:var(--ink);font-family:Tajawal,sans-serif;line-height:1.8;text-align:center;min-height:100vh}
+.paper-wrap{position:relative;isolation:isolate;max-width:760px;margin:28px auto;padding:0 12px}
+.paper-wrap::before{content:"";position:absolute;inset:8px 18px;z-index:-1;box-shadow:0 22px 50px 6px #000b}
+.paper-sheet{position:relative;color:var(--ink);padding:16px 0 30px;background-color:#eee0bd;background-image:radial-gradient(circle at 7% 4%,rgba(128,82,32,0.3) 0 3px,rgba(150,105,50,.08) 6px,transparent 12px),radial-gradient(circle at 91% 11%,rgba(128,82,32,0.34) 0 2px,rgba(150,105,50,.08) 4px,transparent 8px),radial-gradient(circle at 84% 29%,rgba(128,82,32,0.16) 0 4px,rgba(150,105,50,.08) 8px,transparent 16px),radial-gradient(circle at 11% 43%,rgba(128,82,32,0.3) 0 2px,rgba(150,105,50,.08) 4px,transparent 8px),radial-gradient(circle at 93% 57%,rgba(128,82,32,0.24) 0 3px,rgba(150,105,50,.08) 6px,transparent 12px),radial-gradient(circle at 6% 71%,rgba(128,82,32,0.17) 0 4px,rgba(150,105,50,.08) 8px,transparent 16px),radial-gradient(circle at 79% 86%,rgba(128,82,32,0.32) 0 2px,rgba(150,105,50,.08) 4px,transparent 8px),radial-gradient(circle at 16% 95%,rgba(128,82,32,0.22) 0 3px,rgba(150,105,50,.08) 6px,transparent 12px),linear-gradient(90deg,rgba(122,82,34,.38),transparent 7%,transparent 93%,rgba(122,82,34,.38)),linear-gradient(rgba(122,82,34,.34),transparent 130px,transparent calc(100% - 130px),rgba(122,82,34,.38)),linear-gradient(transparent 33%,rgba(120,85,40,.14) 33.15%,rgba(255,250,232,.5) 33.3%,transparent 34%,transparent 66%,rgba(120,85,40,.12) 66.15%,rgba(255,250,232,.45) 66.3%,transparent 67%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 .5 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .15 .7 0 0 0 -.33'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .36 0 0 0 0 .13 1.1 0 0 0 -.46'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 30%,#fbf3dc,transparent 75%)}
 body.locked{overflow:hidden}
 h1,h2,.ruqaa{font-family:'Aref Ruqaa',serif}
 h2{font-size:2rem;margin-bottom:12px}
@@ -37,7 +40,8 @@ h2{font-size:2rem;margin-bottom:12px}
 <div id="intro">
   <div class="curtain r"></div><div class="curtain l"></div>
   <div class="door r"></div><div class="door l"></div>
-  <button id="seal">ز ✿ ي<small>المس لفتح الدعوة</small></button>
+  <button id="seal" aria-label="افتح الدعوة"><span class="half">ز ✿ ي</span><span class="half" aria-hidden="true">ز ✿ ي</span></button>
+  <p class="hint">المس الختم لفتح الدعوة</p>
 </div>
 
 <style>
@@ -52,6 +56,7 @@ h2{font-size:2rem;margin-bottom:12px}
 .vine.a{top:0;right:0}.vine.b{bottom:0;left:0;transform:rotate(180deg)}
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 </style>
+<div class="paper-wrap"><main class="paper-sheet">
 <section class="hero" id="hero">
   <div class="arch"></div>
   <p class="fade">بكل الحب، بندعوكم تشاركونا فرحتنا</p>
@@ -84,7 +89,7 @@ section.block{padding:60px 22px;max-width:520px;margin:auto}
 .photo-card.featured{grid-column:1/-1;max-width:360px;width:100%;margin:0 auto 10px}
 .photo-frame{position:relative;overflow:hidden;background:var(--deep);border:1.5px solid var(--gold);border-radius:180px 180px 12px 12px;aspect-ratio:3/4;box-shadow:0 16px 40px #0005}
 .photo-card.featured .photo-frame{border-radius:240px 240px 14px 14px;aspect-ratio:4/5}
-.photo-frame::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(165deg,rgba(16,48,45,.26) 0%,rgba(198,161,91,.16) 52%,rgba(10,33,31,.52) 100%);mix-blend-mode:soft-light}
+.photo-frame::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(165deg,rgba(16,48,45,.26) 0%,rgba(198,161,91,.16) 52%,rgba(10,33,31,.52) 100%);}
 .photo-frame::after{content:"";position:absolute;inset:8px;z-index:3;pointer-events:none;border:1px solid rgba(198,161,91,.42);border-radius:inherit;box-shadow:inset 0 0 36px rgba(10,33,31,.52)}
 .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.24) saturate(.58) contrast(1.06) brightness(.95);transition:transform .8s cubic-bezier(.22,1,.36,1),filter .6s ease}
 .photo-frame.tone-cool img{filter:sepia(.32) saturate(.42) hue-rotate(-6deg) contrast(1.08) brightness(.92)}
@@ -92,7 +97,7 @@ section.block{padding:60px 22px;max-width:520px;margin:auto}
 .photo-card:hover .photo-frame.tone-cool img{filter:sepia(.26) saturate(.5) hue-rotate(-6deg) contrast(1.07) brightness(.96)}
 .photo-cap{margin-top:10px;font:400 1.05rem 'Aref Ruqaa',serif;color:var(--gold);letter-spacing:.3px}
 .photo-card.featured .photo-cap{font-size:1.25rem;margin-top:12px}
-#lightbox{position:fixed;inset:0;z-index:30;background:rgba(10,33,31,.94);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s ease}
+#lightbox{position:fixed;inset:0;z-index:30;background:rgba(10,33,31,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s ease}
 #lightbox.on{opacity:1;pointer-events:auto}
 #lightbox .lb-box{position:relative;max-width:min(92vw,460px);width:100%}
 #lightbox .lb-frame{position:relative;overflow:hidden;border:1.5px solid var(--gold);border-radius:220px 220px 14px 14px;background:var(--deep);box-shadow:0 24px 60px #0009}
@@ -113,46 +118,35 @@ section.block{padding:60px 22px;max-width:520px;margin:auto}
 </style>
 <div class="night"><section class="gallery-wrap reveal" aria-label="لقطات من حكايتنا">
   <h2>لقطات من حكايتنا</h2>
-  <div class="rule">✿ ✿ ✿</div>
+  <div class="rule"></div>
   <p class="gallery-sub">لحظات جمعتنا بالحب قبل ما يجمعنا بيت واحد</p>
   <div class="story-grid">
     <figure class="photo-card featured" tabindex="0" data-cap="وعدٌ بالحب والمودة" data-cool="0">
       <div class="photo-frame">
-        <img src="images/photo-3.jpg" alt="زياد وياسمين ممسكين بأيدي بعضهما" style="object-position:center 28%" loading="lazy">
+        <img src="../assets/images/photo-3.jpg" alt="زياد وياسمين ممسكين بأيدي بعضهما" style="object-position:center 28%" loading="lazy">
       </div>
       <figcaption class="photo-cap">وعدٌ بالحب والمودة</figcaption>
     </figure>
     <figure class="photo-card" tabindex="0" data-cap="لحظة الدبلة" data-cool="0">
       <div class="photo-frame">
-        <img src="images/photo-2.jpg" alt="زياد يلبس ياسمين الدبلة" style="object-position:center 35%" loading="lazy">
+        <img src="../assets/images/photo-2.jpg" alt="زياد يلبس ياسمين الدبلة" style="object-position:center 35%" loading="lazy">
       </div>
       <figcaption class="photo-cap">لحظة الدبلة</figcaption>
     </figure>
     <figure class="photo-card" tabindex="0" data-cap="بداية جديدة" data-cool="0">
       <div class="photo-frame">
-        <img src="images/photo-1.jpg" alt="زياد وياسمين مع باقة الورد" style="object-position:center 20%" loading="lazy">
+        <img src="../assets/images/photo-1.jpg" alt="زياد وياسمين مع باقة الورد" style="object-position:center 20%" loading="lazy">
       </div>
       <figcaption class="photo-cap">بداية جديدة</figcaption>
     </figure>
     <figure class="photo-card" tabindex="0" data-cap="ليلة لا تُنسى" data-cool="1">
       <div class="photo-frame tone-cool">
-        <img src="images/photo-4.jpg" alt="زياد وياسمين في سهرة مسائية" style="object-position:center 20%" loading="lazy">
+        <img src="../assets/images/photo-4.jpg" alt="زياد وياسمين في سهرة مسائية" style="object-position:center 20%" loading="lazy">
       </div>
       <figcaption class="photo-cap">ليلة لا تُنسى</figcaption>
     </figure>
   </div>
 </section></div>
-<div id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة">
-  <div class="lb-box">
-    <button type="button" class="lb-close" id="lbClose" aria-label="إغلاق">×</button>
-    <div class="lb-frame"><img id="lbImg" alt=""></div>
-    <p class="lb-cap" id="lbCap"></p>
-    <div class="lb-nav">
-      <button type="button" id="lbPrev" aria-label="الصورة السابقة">‹</button>
-      <button type="button" id="lbNext" aria-label="الصورة التالية">›</button>
-    </div>
-  </div>
-</div>
 <section class="block reveal">
   <h2>فاضل على فرحنا</h2>
   <div class="count"><div><b id="d">0</b>يوم</div><div><b id="h">0</b>ساعة</div><div><b id="m">0</b>دقيقة</div><div><b id="s">0</b>ثانية</div></div>
@@ -160,12 +154,13 @@ section.block{padding:60px 22px;max-width:520px;margin:auto}
 </section>
 
 <style>
-.night{background:var(--night);color:var(--ivory)}
+.night{background:var(--night);color:var(--ivory);margin:14px 26px;border-radius:16px;border:1px solid rgba(198,161,91,.48);box-shadow:inset 0 0 38px rgba(10,33,31,.68),0 8px 22px rgba(10,33,31,.22);position:relative;z-index:2}
+@media (max-width:560px){.night{margin:12px 18px;border-radius:12px}}
 .btn{display:inline-block;border:0;border-radius:40px;padding:12px 30px;background:var(--gold);color:var(--deep);font:700 1rem Tajawal,sans-serif;text-decoration:none;cursor:pointer;margin:8px 4px}
 </style>
 <div class="night"><section class="block reveal">
   <h2>المعاد والمكان</h2>
-  <div class="rule">✿ ✿ ✿</div>
+  <div class="rule"></div>
   <p class="ruqaa" style="font-size:1.6rem" id="venue"></p>
   <p id="when"></p>
   <a class="btn" id="map" target="_blank" rel="noopener">افتح المكان على الخريطة</a>
@@ -194,8 +189,64 @@ form .btn{background:var(--night);color:var(--ivory);text-align:center;margin:0}
   <p>وجودكم أحلى هدية</p>
   <p class="ruqaa" style="font-size:1.8rem">زياد <span style="color:var(--gold)">&amp;</span> ياسمين</p>
 </section></div>
-
+</main></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة">
+  <div class="lb-box">
+    <button type="button" class="lb-close" id="lbClose" aria-label="إغلاق">×</button>
+    <div class="lb-frame"><img id="lbImg" alt=""></div>
+    <p class="lb-cap" id="lbCap"></p>
+    <div class="lb-nav">
+      <button type="button" id="lbPrev" aria-label="الصورة السابقة">‹</button>
+      <button type="button" id="lbNext" aria-label="الصورة التالية">›</button>
+    </div>
+  </div>
+</div>
 <style>.reveal{opacity:0;transform:translateY(30px);transition:1s}.reveal.in{opacity:1;transform:none}</style>
+<style>
+:root{--ink:#2f342a;--old:#86642c}
+.night{background:none;color:var(--ink);border:0;border-radius:0;box-shadow:none;margin:0}
+h2{color:#284a40;text-shadow:0 1px 0 #fff9}
+.rule{height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='22' fill='none' stroke='%2386642c' stroke-linecap='round'%3E%3Cpath d='M8 11C45 4 68 18 98 11M212 11C175 4 152 18 122 11M98 11c4-8 14-8 12 0-2 8 8 8 12 0'/%3E%3C/svg%3E") center no-repeat}
+.arch{border-color:#86642c99;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px #86642c55,0 1px 0 #fff8}
+.hero h1{color:#2b4238;text-shadow:0 1px 0 #fffbeb,0 -1px 1px #0002}
+.hero h1.fade{opacity:1;transform:none;clip-path:inset(-20% -10% -20% 110%);transition:clip-path 1.6s cubic-bezier(.45,0,.3,1)}
+.show h1.fade{clip-path:inset(-20% -10%)}
+.hero .and,.photo-cap{color:var(--old)}
+.stem{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease .3s}
+.show .stem{stroke-dashoffset:0}
+.bloom{transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+.show .bloom{transform:scale(1)}
+.count div{border:0;border-radius:0;padding:8px 0}
+.count div+div{border-right:1px solid #86642c66}
+.count b{font:700 2.3rem 'Aref Ruqaa',serif;color:#284a40}
+.story-grid{gap:20px 14px;direction:rtl}
+.photo-card .photo-frame,.photo-card.featured .photo-frame{overflow:visible;border:0;border-radius:2px;background:#f7f0dc;padding:8px 8px 20px;box-shadow:0 1px 2px #0004,0 10px 18px -6px #3a250c88;transform:rotate(-2deg);transition:transform .5s}
+.photo-card:nth-child(3) .photo-frame{transform:rotate(1.6deg)}
+.photo-card:nth-child(4) .photo-frame{transform:rotate(-1deg)}
+.photo-card.featured .photo-frame{transform:rotate(1.2deg)}
+.photo-card:hover .photo-frame,.photo-card:focus-visible .photo-frame{transform:rotate(0) translateY(-4px)}
+.photo-frame::before{inset:-10px auto auto 50%;width:64px;height:22px;transform:translateX(-50%) rotate(-4deg);background:#d9c38cbb;box-shadow:0 1px 2px #0002}
+.photo-frame::after{inset:8px 8px 20px;border:0;border-radius:0;box-shadow:inset 0 0 26px #3a250c77}
+.photo-frame img,.photo-card:hover .photo-frame img{transform:none;transition:none}
+input:not([type=radio]),textarea{background:none;border:0;border-bottom:1px solid #86642c99;border-radius:0;font-family:'Aref Ruqaa',serif;font-size:1.15rem}
+textarea{line-height:32px;resize:vertical;background:repeating-linear-gradient(transparent 0 31px,#86642c66 31px 32px) local;border:0;padding-block:0}
+.choice label{border:0;border-bottom:2px solid transparent;border-radius:0}
+.choice label:has(input:checked){border-color:#7d2a24}
+.choice input{accent-color:#7d2a24}
+.btn,form .btn{background:none;color:#284a40;border:3px double #86642c;border-radius:4px}
+.btn:active{transform:translateY(2px)}
+#seal{width:142px;height:142px;border:0;outline:0;background:none;box-shadow:none;color:#f3d9b0;transition:transform .2s}
+#seal:active{transform:translate(-50%,-50%) scale(.95)}
+.half{position:absolute;inset:0;display:grid;place-content:center;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle,#8e2a24 0 45%,#5d130f 47%,#a63b31 51%,#8b251f 60%,transparent 61%),radial-gradient(circle at 32% 28%,#b5463a,#85211c 55%,#4f0e0b);box-shadow:inset 0 -5px 10px #0006,inset 0 4px 8px #ffb8a044,0 8px 18px #0008;text-shadow:0 -1px 1px #0008,0 1px 0 #ffb8a066;clip-path:polygon(0 0,54% 0,46% 28%,57% 49%,44% 72%,51% 100%,0 100%);transition:transform 1s cubic-bezier(.5,0,.8,.4),opacity .5s .5s}
+.half+.half{clip-path:polygon(54% 0,100% 0,100% 100%,51% 100%,44% 72%,57% 49%,46% 28%)}
+.open #seal{opacity:1}
+.open .half{transform:translate(-45px,110px) rotate(-28deg);opacity:0}
+.open .half+.half{transform:translate(45px,130px) rotate(24deg)}
+.hint{position:absolute;z-index:3;top:calc(50% + 92px);width:100%;color:#f3e6c8;font-family:'Aref Ruqaa',serif;font-size:1.15rem;transition:opacity .3s}
+.open .hint{opacity:0}
+.open .door{transition-delay:.45s}
+.curtain{transition-delay:1.75s}
+</style>
 <script>
 // عدّل البيانات من هنا بس
 const CONFIG={date:'2027-04-15T20:00:00+02:00',venue:'اسم القاعة (مؤقت)',mapQuery:'الإسكندرية',whatsapp:''};
@@ -216,19 +267,32 @@ document.querySelectorAll('.door').forEach(d=>d.innerHTML=art);
 // فروع ياسمين
 const flower=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<ellipse cy="-9" rx="5" ry="10" transform="rotate(${a})" fill="#fffdf6" stroke="#c6a15b" stroke-width=".8"/>`).join('')}<circle r="3" fill="#c6a15b"/></g>`;
 const leaf=(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="6" transform="rotate(${a} ${x} ${y})" fill="#5c7d5a"/>`;
-const vine=`<path d="M190 8C130 20 110 50 70 55S20 90 14 130M180 12C170 60 185 100 165 150" fill="none" stroke="#5c7d5a" stroke-width="2"/>`+[[150,24,30],[112,46,-35],[72,66,20],[40,82,-60],[20,112,70],[176,60,60],[170,112,-50]].map(v=>leaf(...v)).join('')+[[168,20,1.3],[128,30,1],[92,58,1.2],[48,66,.8],[18,130,1],[178,82,1],[164,150,.8]].map(v=>flower(...v)).join('');
+const vine=`<path class="stem" pathLength="1" d="M190 8C130 20 110 50 70 55S20 90 14 130M180 12C170 60 185 100 165 150" fill="none" stroke="#5c7d5a" stroke-width="2"/>`+[[150,24,30],[112,46,-35],[72,66,20],[40,82,-60],[20,112,70],[176,60,60],[170,112,-50]].map(v=>leaf(...v)).join('')+[[168,20,1.3],[128,30,1],[92,58,1.2],[48,66,.8],[18,130,1],[178,82,1],[164,150,.8]].map((v,i)=>flower(...v).replace('>','><g class="bloom" style="transition-delay:'+(.9+i*.22)+'s">').replace(/<\/g>$/,'</g></g>')).join('');
 ['a','b'].forEach(c=>$('hero').insertAdjacentHTML('beforeend',`<svg class="vine ${c}" viewBox="0 0 200 170">${vine}</svg>`));
 
 // ورق الياسمين
-const cv=$('petals'),cx=cv.getContext('2d');let ps=[];
+const cv=$('petals'),cx=cv.getContext('2d');let ps=[],last=0;
 function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
-function fall(){cx.clearRect(0,0,cv.width,cv.height);for(const q of ps){q.y+=q.v;q.a+=.02;if(q.y>cv.height+10)q.y=-10;cx.beginPath();cx.ellipse(q.x+Math.sin(q.a)*22,q.y,q.r,q.r*.55,q.a,0,7);cx.fillStyle='#fffdf6';cx.strokeStyle='#c6a15b88';cx.fill();cx.stroke()}requestAnimationFrame(fall)}
+const sprite=document.createElement('canvas');sprite.width=sprite.height=32;
+{const g=sprite.getContext('2d'),f=g.createRadialGradient(16,24,2,16,14,16);f.addColorStop(0,'#eadbb4');f.addColorStop(1,'#fffdf4');g.fillStyle=f;g.shadowColor='#3a250c55';g.shadowBlur=3;g.beginPath();g.moveTo(16,29);g.bezierCurveTo(1,19,6,2,16,3);g.bezierCurveTo(27,2,31,19,16,29);g.fill()}
+function fall(t){const k=Math.min((t-last)/16.7||1,3);last=t;cx.clearRect(0,0,cv.width,cv.height);for(const q of ps){q.y+=q.v*k;q.a+=.018*k;if(q.y>cv.height+20)q.y=-20;cx.save();cx.translate(q.x+Math.sin(q.a)*28,q.y);cx.rotate(q.a*.7);cx.scale(Math.cos(q.a*1.6),1);cx.drawImage(sprite,-q.r,-q.r,q.r*2,q.r*2);cx.restore()}requestAnimationFrame(fall)}
+
+// حواف ورق ممزقة طبيعية
+const sheet=document.querySelector('.paper-sheet');
+function deckle(){const w=sheet.offsetWidth,h=sheet.offsetHeight;let n=7;const r=()=>(n=n*16807%2147483647)/2147483647,j=i=>(1.5+Math.sin(i/47)*1.5+r()*3+(r()>.97?4:0)).toFixed(1),p=[];
+for(let x=0;x<w;x+=9)p.push(x+'px '+j(x)+'px');
+for(let y=0;y<h;y+=11)p.push((w-j(y))+'px '+y+'px');
+for(let x=w;x>0;x-=9)p.push(x+'px '+(h-j(x))+'px');
+for(let y=h;y>0;y-=11)p.push(j(y)+'px '+y+'px');
+sheet.style.clipPath='polygon('+p.join(',')+')'}
+new ResizeObserver(deckle).observe(sheet);
 
 $('seal').onclick=()=>{
+  $('seal').onclick=null;
   $('intro').classList.add('open');
-  setTimeout(()=>{$('hero').classList.add('show');document.body.classList.remove('locked')},2400);
-  setTimeout(()=>$('intro').classList.add('gone'),3700);
-  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){for(let i=0;i<26;i++)ps.push({x:Math.random()*innerWidth,y:-Math.random()*innerHeight,v:.6+Math.random(),a:Math.random()*6,r:4+Math.random()*4});fall()}
+  setTimeout(()=>{$('hero').classList.add('show');document.body.classList.remove('locked')},2900);
+  setTimeout(()=>$('intro').classList.add('gone'),4200);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){for(let i=0;i<18;i++)ps.push({x:Math.random()*innerWidth,y:-Math.random()*innerHeight,v:.6+Math.random(),a:Math.random()*6,r:6+Math.random()*5});requestAnimationFrame(fall)}
 };
 
 function tick(){let t=Math.max(0,when-Date.now())/1000|0;$('d').textContent=t/86400|0;$('h').textContent=(t/3600|0)%24;$('m').textContent=(t/60|0)%60;$('s').textContent=t%60}
